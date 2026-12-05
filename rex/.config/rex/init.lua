@@ -8,6 +8,8 @@ for _, mode in ipairs({ "normal", "pane", "tab", "resize", "move" }) do
 end
 rex.bind("ctrl+a", "client.mode.enter", { name = "normal" })
 rex.bind("alt+x", "pane.close")
+rex.bind("alt+up", "client.prompt.previous")
+rex.bind("alt+down", "client.prompt.next")
 
 -- Exit command mode before actions that return Zellij to its locked mode.
 local function finish(name, title, action, args)
@@ -31,15 +33,19 @@ for name, spec in pairs({
   close_tab = { "Close tab", "client.tab.close" },
   rename_tab = { "Rename tab", "client.tab.rename" },
   pane_to_tab = { "Move pane to new tab", "pane.move_to_new_tab" },
+  choose_tab = { "Move pane to tab", "pane.move_to_tab" },
   switch_session = { "Switch session", "session.switch" },
   copy_mode = { "Enter copy mode", "pane.copy_mode.enter" },
   undo_close = { "Undo close", "session.undo_close" },
+  toggle_activity = { "Toggle activity", "client.sidebar.activity.toggle" },
+  go_to_anything = { "Go to anything", "pane.go_to" },
 }) do finish(name, spec[1], spec[2], spec[3]) end
 
 for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
   finish("focus_" .. direction, "Focus pane " .. direction, "pane.focus", { direction = direction, wrap = false })
   rex.bind("normal/" .. key, "focus_" .. direction)
   rex.bind("alt+" .. key, "pane.focus", { direction = direction, wrap = false })
+  rex.bind("alt+shift+" .. key, "pane.move", { direction = direction })
   for _, binding in ipairs({ key, direction }) do
     rex.bind("pane/" .. binding, "pane.focus", { direction = direction, wrap = false })
     rex.bind("move/" .. binding, "pane.move", { direction = direction })
@@ -66,6 +72,7 @@ rex.bind("pane/e", "float_pane")
 rex.bind("pane/c", "rename_pane")
 rex.bind("pane/r", "rename_pane")
 rex.bind("pane/tab", "pane.focus_next")
+rex.bind("pane/t", "choose_tab")
 rex.bind("tab/n", "new_tab")
 rex.bind("tab/x", "close_tab")
 rex.bind("tab/r", "rename_tab")
@@ -75,3 +82,5 @@ for _, key in ipairs({ "j", "l", "right", "down" }) do rex.bind("tab/" .. key, "
 rex.bind("normal/w", "switch_session")
 rex.bind("normal/s", "copy_mode")
 rex.bind("normal/u", "undo_close")
+rex.bind("normal/a", "toggle_activity")
+rex.bind("normal/g", "go_to_anything")
