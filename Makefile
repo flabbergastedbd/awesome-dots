@@ -13,6 +13,7 @@ common:
 	stow -t ~/.config/ghostty ghostty
 	stow -t ~/.config/helix helix
 	stow -t ~/.config/zellij zellij
+	stow -t ~/ rex
 
 linux:
 	# stow -t ~/ bspwm
@@ -21,3 +22,4 @@ linux:
 
 osx:
 	@echo "OS X setup"
+
