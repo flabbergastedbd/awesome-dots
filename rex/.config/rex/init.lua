@@ -38,6 +38,7 @@ for name, spec in pairs({
 for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
   finish("focus_" .. direction, "Focus pane " .. direction, "pane.focus", { direction = direction, wrap = false })
   rex.bind("normal/" .. key, "focus_" .. direction)
+  rex.bind("alt+" .. key, "pane.focus", { direction = direction, wrap = false })
   for _, binding in ipairs({ key, direction }) do
     rex.bind("pane/" .. binding, "pane.focus", { direction = direction, wrap = false })
     rex.bind("move/" .. binding, "pane.move", { direction = direction })
@@ -47,6 +48,7 @@ end
 for i = 1, 9 do
   finish("tab_" .. i, "Go to tab " .. i, "client.tab.goto", { index = i })
   rex.bind("tab/" .. i, "tab_" .. i)
+  rex.bind("alt+" .. i, "client.tab.goto", { index = i })
 end
 for key, mode in pairs({ p = "pane", t = "tab", r = "resize", m = "move" }) do
   rex.bind("normal/" .. key, "client.mode.enter", { name = mode })
