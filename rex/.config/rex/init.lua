@@ -33,6 +33,7 @@ for name, spec in pairs({
   pane_to_tab = { "Move pane to new tab", "pane.move_to_new_tab" },
   switch_session = { "Switch session", "session.switch" },
   copy_mode = { "Enter copy mode", "pane.copy_mode.enter" },
+  undo_close = { "Undo close", "session.undo_close" },
 }) do finish(name, spec[1], spec[2], spec[3]) end
 
 for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
@@ -73,3 +74,4 @@ for _, key in ipairs({ "h", "k", "left", "up" }) do rex.bind("tab/" .. key, "cli
 for _, key in ipairs({ "j", "l", "right", "down" }) do rex.bind("tab/" .. key, "client.tab.next") end
 rex.bind("normal/w", "switch_session")
 rex.bind("normal/s", "copy_mode")
+rex.bind("normal/u", "undo_close")
