@@ -8,6 +8,8 @@ for _, mode in ipairs({ "normal", "pane", "tab", "resize", "move" }) do
 end
 rex.bind("ctrl+a", "client.mode.enter", { name = "normal" })
 rex.bind("alt+x", "pane.close")
+rex.bind("alt+/", "pane.split", { direction = "right" })
+rex.bind("alt+-", "pane.split", { direction = "down" })
 rex.bind("alt+up", "client.prompt.previous")
 rex.bind("alt+down", "client.prompt.next")
 
