@@ -123,6 +123,8 @@ map("n", "<leader>f", function() Snacks.picker.files() end)
 map("n", "<leader>F", function() Snacks.picker.grep() end)
 map("n", "<leader>b", function() Snacks.picker.buffers({ nofile = true }) end)
 map("", "'", function() Snacks.picker.marks() end)
+map("n", "<leader>d", function() vim.diagnostic.open_float() end)
+map("n", "<leader>D", function() Snacks.picker.diagnostics_buffer() end)
 map("n", "<leader>e", function() Snacks.explorer() end)
 map("n", "<leader>o", function()
   for _, source in ipairs({ "lsp_symbols", "treesitter" }) do
