@@ -145,7 +145,7 @@ map("n", "<leader>o", function()
     jump = { close = false },
   })
 end)
-map("n", "<leader>gs", function() Snacks.picker.git_status({ layout = "sidebar" }) end)
+map("n", "<leader>gs", function() Snacks.picker.git_status() end)
 
 -- Git
 map("n", "]c", function() if vim.wo.diff then vim.cmd.normal({ "]c", bang = true }) else require("gitsigns").nav_hunk("next") end end)
