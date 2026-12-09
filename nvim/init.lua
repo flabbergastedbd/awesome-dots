@@ -3,8 +3,6 @@ vim.g.mapleader = ";"
 vim.pack.add({
   { src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
   "https://github.com/folke/snacks.nvim",
-  "https://github.com/nvim-lua/plenary.nvim",
-  "https://github.com/olimorris/codecompanion.nvim",
   "https://github.com/nvim-lualine/lualine.nvim",
   "https://github.com/lewis6991/gitsigns.nvim",
   { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
@@ -43,22 +41,6 @@ require("snacks").setup({
 require("gitsigns").setup()
 require("flash").setup({ modes = { char = { enabled = false } } })
 require("lualine").setup({ options = { theme = "catppuccin-mocha" } })
-require("codecompanion").setup({
-  interactions = { chat = { adapter = "claude_code" } },
-  display = { chat = { show_reasoning = false, title = { position = "winbar" }, window = { buflisted = true } } },
-  adapters = {
-    acp = {
-      pi = function()
-        return require("codecompanion.adapters").extend("cagent", {
-          name = "pi",
-          formatted_name = "Pi",
-          commands = { default = { "pi-acp" } },
-          defaults = { session_config_options = { model = "litellm/muse-spark-open-816b-a42b-nvfp4" } },
-        })
-      end,
-    },
-  },
-})
 
 local o = vim.opt
 o.number = true
@@ -146,6 +128,7 @@ map("n", "<leader>o", function()
   })
 end)
 map("n", "<leader>gs", function() Snacks.picker.git_status() end)
+map("n", "<leader>gS", function() Snacks.picker.git_diff({ staged = true, group = true, layout = { preset = "sidebar" } }) end)
 
 -- Git
 map("n", "]c", function() if vim.wo.diff then vim.cmd.normal({ "]c", bang = true }) else require("gitsigns").nav_hunk("next") end end)
@@ -160,11 +143,14 @@ map("v", "<leader>hs", function() require("gitsigns").stage_hunk({ vim.fn.line("
 map("v", "<leader>hr", function() require("gitsigns").reset_hunk({ vim.fn.line("."), vim.fn.line("v") }) end)
 
 -- AI
-map("n", "<leader>ac", "<Cmd>CodeCompanionChat Toggle<CR>")
-map("v", "<leader>ac", "<Cmd>CodeCompanionChat<CR>")
-map("n", "<leader>at", function() require("codecompanion").chat({ window_opts = { layout = "tab" } }) end)
-map("v", "<leader>aa", "<Cmd>CodeCompanionChat Add<CR>")
-map({ "n", "v" }, "<leader>ap", "<Cmd>CodeCompanionActions<CR>")
+map({ "n", "v" }, "<leader>yr", function()
+  local s, e = vim.fn.line("v"), vim.fn.line(".")
+  if s > e then s, e = e, s end
+  local path = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":.")
+  local ref = s == e and ("@%s#L%d"):format(path, s) or ("@%s#L%d-%d"):format(path, s, e)
+  vim.fn.setreg("+", ref)
+  vim.notify(ref)
+end)
 
 -- Completion popup
 map("i", "<Tab>", function() return vim.fn.pumvisible() == 1 and "<C-n>" or "<Tab>" end, { expr = true })
