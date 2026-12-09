@@ -17,7 +17,13 @@ vim.cmd.colorscheme("catppuccin")
 require("snacks").setup({
   bigfile = { enabled = true },
   bufdelete = { enabled = true },
-  dashboard = { enabled = true },
+  dashboard = {
+    enabled = true,
+    sections = {
+      { section = "header" },
+      { section = "keys", gap = 1, padding = 1 },
+    },
+  },
   dim = { enabled = true },
   explorer = { enabled = true },
   gh = { enabled = true },
