@@ -107,7 +107,7 @@ map("n", "<C-K>", "<C-W><C-K>")
 map("n", "<C-L>", "<C-W><C-L>")
 
 -- Pickers
-map("n", "<leader>f", function() Snacks.picker.files() end)
+map("n", "<leader>f", function() Snacks.picker.files({ hidden = true }) end)
 map("n", "<leader>F", function() Snacks.picker.grep() end)
 map("n", "<leader>b", function() Snacks.picker.buffers({ nofile = true }) end)
 map("", "'", function() Snacks.picker.marks() end)
