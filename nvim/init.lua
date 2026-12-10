@@ -114,7 +114,8 @@ map("", "'", function() Snacks.picker.marks() end)
 map("n", "<leader>d", function() vim.diagnostic.open_float() end)
 map("n", "<leader>D", function() Snacks.picker.diagnostics_buffer() end)
 map("n", "<leader>e", function() Snacks.explorer() end)
-map("n", "<leader>o", function()
+map("n", "<leader>S", function() Snacks.picker.lsp_workspace_symbols() end)
+map("n", "<leader>s", function()
   for _, source in ipairs({ "lsp_symbols", "treesitter" }) do
     local open = Snacks.picker.get({ source = source })[1]
     if open then return open:close() end
